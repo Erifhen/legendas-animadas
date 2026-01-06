@@ -1,0 +1,122 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Fonte personalizada */
+@font-face {
+  font-family: 'Blood Script';
+  src: url('/fonts/BloodScripttwo.otf') format('opentype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+@layer components {
+  /* Base dos caracteres */
+  .magic-char {
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(8px);
+    will-change: opacity, transform, filter, text-shadow;
+  }
+
+  .magic-char.is-hidden {
+    opacity: 0;
+  }
+
+  /* Revelação padrão: fade + blur */
+  .magic-char.is-revealed {
+    animation: fadeInChar 420ms ease-out forwards;
+  }
+
+  /* --- BLOOD --- */
+  .magic-effect-blood.is-revealed {
+    color: #8B0000;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    filter: url(#dexterBlood);
+    text-shadow:
+      0 0 4px rgba(139, 0, 0, 0.5),
+      1px 1px 3px rgba(0, 0, 0, 0.7);
+    animation: fadeInChar 420ms ease-out forwards,
+               bloodPulse 2.8s ease-in-out infinite alternate;
+  }
+
+  @keyframes bloodPulse {
+    0% {
+      text-shadow:
+        0 0 4px rgba(139, 0, 0, 0.4),
+        1px 1px 2px rgba(0, 0, 0, 0.6);
+    }
+    50% {
+      text-shadow:
+        0 0 10px rgba(200, 0, 0, 0.8),
+        2px 2px 4px rgba(0, 0, 0, 0.8);
+    }
+    100% {
+      text-shadow:
+        0 0 6px rgba(160, 0, 0, 0.6),
+        1px 1px 3px rgba(0, 0, 0, 0.7);
+    }
+  }
+
+  /* --- GLITCH --- */
+  .magic-effect-glitch.is-revealed {
+    color: #00ff00;
+    font-weight: bold;
+    position: relative;
+    animation: fadeInChar 420ms ease-out forwards,
+               glitchPulse 1.8s infinite;
+  }
+
+  @keyframes glitchPulse {
+    0% {
+      text-shadow: 2px 0 red, -2px 0 blue;
+      transform: translate(0);
+    }
+    20% {
+      text-shadow: -2px 0 red, 2px 0 blue;
+      transform: translate(-1px, 1px);
+    }
+    40% {
+      text-shadow: 2px 0 red, -2px 0 blue;
+      transform: translate(1px, -1px);
+    }
+    60% {
+      text-shadow: -2px 0 red, 2px 0 blue;
+      transform: translate(0);
+    }
+    100% {
+      text-shadow: 2px 0 red, -2px 0 blue;
+      transform: translate(0);
+    }
+  }
+
+  /* --- WATER --- */
+  .magic-effect-water.is-revealed {
+    color: #0055ff;
+    font-weight: 600;
+    filter: url(#wetFilter);
+    animation: fadeInChar 420ms ease-out forwards,
+               waterRipple 3s ease-in-out infinite;
+  }
+
+  @keyframes waterRipple {
+    0%   { transform: scale(1); }
+    50%  { transform: scale(1.02); }
+    100% { transform: scale(1); }
+  }
+
+  /* --- Fade-in comum usado por todos --- */
+  @keyframes fadeInChar {
+    0%   { opacity: 0; transform: translateY(8px); filter: blur(2.5px); }
+    60%  { opacity: 1; transform: translateY(0); filter: blur(1px); }
+    100% { opacity: 1; transform: translateY(0); filter: blur(0); }
+  }
+}
+
+.magic-text-container {
+  white-space: pre-wrap;      /* mantém quebras de linha e espaços */
+  word-break: normal;         /* não quebra palavras no meio */
+  overflow-wrap: break-word;  /* quebra só se necessário */
+  text-align: center;
+}
