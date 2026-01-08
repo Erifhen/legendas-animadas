@@ -3,7 +3,10 @@ export default function MagicText({ block, revealCount }) {
   const effect = block.effect || "none";
 
   return (
-    <span>
+    <span
+      className="magic-text-container"
+      style={{ filter: effect !== "none" ? `url(#${effect}Filter)` : "none" }}
+    >
       {text.split("").map((ch, i) => {
         const revealed = i < revealCount;
 
